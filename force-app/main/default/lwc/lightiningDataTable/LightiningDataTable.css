@@ -1,0 +1,17 @@
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 5px;
+ }
+ 
+ .left-buttons,
+ .right-buttons {
+    display: flex;
+    gap: 10px;
+ }
+
+ .buttonClass{
+    padding-top: 5%;
+ }
+ 

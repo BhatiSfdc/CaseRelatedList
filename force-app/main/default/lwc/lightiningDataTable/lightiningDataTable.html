@@ -1,0 +1,47 @@
+<template>
+    <template if:true={isSpinner}>
+       <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    <template if:false={isSpinner}>
+       <template if:true={isactionLoaded}>
+           <div class="button-container">
+             <div class="left-buttons">
+                  <lightning-card title={cardTitle} icon-name="standard:case"></lightning-card>
+             </div>
+             <div class="right-buttons">
+                <lightning-button variant="brand" label="Reset Filter" onclick={handleResetFilter} disabled={isSaveButtonDisabled} class="buttonClass"></lightning-button>
+                <lightning-input type="text" placeholder="Search..." onchange={handleGlobalSearch}></lightning-input>
+             </div>
+          </div>
+          <div style="height:390px;">
+             <lightning-datatable data={displayedRecords} columns={columns} key-field="Id" hide-checkbox-column onheaderaction={handleHeaderAction} onrowaction={handleRowAction} sorted-by={sortBy} sorted-direction={sortDirection} onsort={doSorting} show-row-number-column="true"></lightning-datatable>
+          </div>
+          <template if:true={ShowModal}>
+             <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                   <div class="slds-modal__header">
+                      <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1"></h1>
+                   </div>
+                   <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                      <template if:true={ShowSubject}>
+                         <lightning-input type="text" placeholder="Search..." label = "Subject" value = {subjectSearch} onchange={handleSubjectSearch} disabled={isSearchTerm}></lightning-input>
+                      </template>
+                   </div>
+                   <div class="slds-modal__footer">
+                      <lightning-button variant="Neutral" label="Cancel" onclick={doCancel} class="slds-m-left_x-small"></lightning-button>
+                      <lightning-button variant="brand" label="Save" onclick={doSave} class="slds-m-left_x-small"></lightning-button>
+                   </div>
+                </div>
+             </section>
+             <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+          </template>
+          <div class="pagination-container slds-grid slds-grid_align-center slds-m-top_small">
+             <lightning-button variant="brand" label="Previous" onclick={handlePreviousPage} disabled={isPreviousDisabled} class="slds-m-right_small"></lightning-button>
+             <span class="slds-m-right_small">Page {currentPage} of {totalPages}</span>
+             <lightning-button variant="brand" label="Next" onclick={handleNextPage} disabled={isNextDisabled}></lightning-button>
+          </div>
+       </template>
+    </template>
+    <template if:true={error}> {error} </template>
+  </template>
+  

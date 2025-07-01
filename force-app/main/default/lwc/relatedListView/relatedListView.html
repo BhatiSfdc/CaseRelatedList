@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Filter Accounts">
+        <lightning-combobox label="Filter By" options={filterOptions} value={selectedFilterField} onchange={handleFilterFieldChange}></lightning-combobox>
+        <lightning-combobox label="Select Value" options={filterValues} value={selectedFilterValue} onchange={handleFilterValueChange} if:true={filterValues.length}></lightning-combobox>
+        <template if:true={records.length}>
+            <lightning-datatable key-field="Id" data={records} columns={columns} hide-checkbox-column="true"></lightning-datatable>
+        </template>
+        <template if:false={records.length}>
+            <p>No records found.</p>
+        </template>
+    </lightning-card>
+</template>
